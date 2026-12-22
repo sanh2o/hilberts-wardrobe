@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hilbert's Wardrobe</title>
+<meta name="hilbert-web" content="1">
+<meta name="description" content="An endless cloakroom. Pick a piece, see it in the mirror, and walk right until the curtain opens on a finished outfit. See how many outfits are still possible at every step.">
+<meta name="theme-color" content="#1b0b16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hilbert's Wardrobe">
+<meta property="og:description" content="An endless cloakroom. Pick a piece, see it in the mirror, and walk right until the curtain opens on a finished outfit. See how many outfits are still possible at every step.">
+<meta property="og:image" content="https://sanh2o.github.io/hilberts-wardrobe/icons/share.jpg">
+<meta property="og:url" content="https://sanh2o.github.io/hilberts-wardrobe/">
+<link rel="canonical" href="https://sanh2o.github.io/hilberts-wardrobe/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/federo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.c968c9db67.css">
+</head>
+<body data-mode="title" data-game="wardrobe" class="loading">
+<canvas id="gl" aria-label="An endless wall of alcoves, each holding something to wear"></canvas>
+<div id="shade"></div>
+<canvas id="fan"></canvas>
+<div id="rows" aria-hidden="true"></div>
+
+<header id="bar">
+  <button id="brand" title="Back to the front door">Hilbert’s Wardrobe</button>
+  <div class="find"><input id="search" type="search" placeholder="Find something to wear" aria-label="Find something to wear" autocomplete="off" spellcheck="false"><div id="hits" hidden></div></div>
+  <nav><button id="bRoom">Hand in a ticket</button><button id="bBook">Lookbook <b id="nbook"></b></button><button id="bHelp">How it works</button><button id="bSound" aria-label="Sound"></button></nav>
+</header>
+
+<section id="tally" aria-live="polite">
+  <p id="ask"></p>
+  <output id="count"></output>
+  <p id="words"></p>
+  <p id="mn"></p>
+  <div id="slots"></div>
+</section>
+
+<aside id="leads">
+  <h3 id="glassh">In the mirror</h3>
+  <div id="glassbox"><canvas id="glass" aria-label="The figure wearing your picks so far, plus the lit one"></canvas><button id="bBuild" title="Change the figure"></button></div>
+  <button id="bPeek" title="P"></button>
+  <h3 id="leadh">Where this can lead</h3><p class="sub">&nbsp;</p><div id="leadlist"></div>
+</aside>
+
+<section id="ticket" class="busy" aria-label="Your pick">
+  <h2 id="what"></h2>
+  <p id="note"></p>
+  <div id="dials"></div>
+  <div class="btns"><button id="back" title="Backspace">Back</button><button id="auto">Finish it<span class="lg"> for me</span></button><button id="spin" title="Space">Spin<span class="lg"> the wall</span></button><button id="use" class="go" title="Enter">Put it on</button></div>
+</section>
+
+<footer id="rail"><canvas id="river"></canvas><div id="stations"></div></footer>
+<article id="menu" aria-label="The finished outfit"></article>
+
+<main id="title">
+  <div class="front">
+    <h1>Hilbert’s Wardrobe</h1>
+    <p class="pitch">Pick something from an endless cloakroom. Put it on. Walk right, and do it again until the curtain opens.</p>
+    <p class="can">Today this wardrobe can dress you in</p>
+    <output id="tcount"></output>
+    <p id="tcmp"></p>
+    <fieldset><legend>How many pieces?</legend><button data-len="3">Popping out, 3</button><button data-len="5">Going out, 5</button><button data-len="8">Going all out, 8</button></fieldset>
+    <fieldset><legend>What is it like outside?</legend><button data-w="0">Any weather</button><button data-w="1">Hot</button><button data-w="2">Cold</button></fieldset>
+    <fieldset><legend>Which rails?</legend><button data-rack="all">Everything</button><button data-rack="m">Menswear</button><button data-rack="w">Womenswear</button></fieldset>
+    <div class="btns"><button id="carry" class="go" hidden></button><button id="enter" class="go">Enter the wardrobe</button><button id="tRoom">Hand in a ticket</button><button id="tHelp">How it works</button></div>
+  </div>
+  <div class="hero"><canvas id="hero" aria-hidden="true"></canvas><p id="heron"></p></div>
+</main>
+
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<dialog id="peek" aria-labelledby="pkh">
+  <header>
+    <div class="pkt"><h2 id="pkh">Five paths from here</h2><p id="pksub"></p></div>
+    <div id="pktabs" role="group" aria-label="Where the paths start"></div>
+    <div id="pkpage"><button id="pkprev" aria-label="Previous five paths"></button><span id="pkn" aria-live="polite"></span><button id="pknext" aria-label="Five more paths"></button></div>
+    <button id="pkx" aria-label="Close"></button>
+  </header>
+  <div id="pkbody"><div id="pkin"><canvas id="pkcv"></canvas><div id="trunk"></div><ol id="pks"></ol></div></div>
+</dialog>
+<noscript><div class="stop"><h2>Hilbert's Wardrobe needs JavaScript</h2><p>Please switch it on for this page and reload.</p></div></noscript>
+<script src="assets/game.870bb13372.js" defer></script>
+</body>
+</html>
